@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalendar oldtimer susreta 2027</title>
+<meta name="description" content="Kalendar oldtimer susreta, rallyja i sajmova u Hrvatskoj i Sloveniji za 2027., s posebnim dijelom za Hrvatsko zagorje i kartom lokacija.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150e);--ink:light-dark(#1b1810,#f6f1e2);--soft:light-dark(#5c5646,#bdb59e);--line:light-dark(#e2dcc8,#3a3626);--hr:light-dark(#c81e2b,#ff7a80);--si:light-dark(#1450b4,#86b4ff);--za:light-dark(#8a5a00,#ffc629);--on:light-dark(#fff,#17150e);--sun:#ffc629;--sky:#8ed4d2;--dark:#1b1810}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.day{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+.band{padding:28px max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--si);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--sky);color:var(--dark);padding-bottom:20px}
+.hero h1{font-size:clamp(36px,8vw,52px);font-weight:700}.hero p{margin:8px auto 0}
+.zag{background:var(--sun);color:var(--dark)}.zag h2{font-size:32px}.zag>p{margin:6px auto 12px}
+.zl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.zl a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;min-height:62px;padding:8px 0;border-top:2px solid var(--dark);text-decoration:none}
+.zl b{font:700 30px/1 "Barlow Condensed","Arial Narrow",sans-serif}.zl b.w{font-size:21px}
+.zl strong{display:block;font-weight:600;line-height:1.25}.zl small{font-size:14px}
+.zl a:hover strong{text-decoration:underline}
+</style>
+<header class="band hero">
+<h1>Kalendar oldtimer susreta 2027.</h1>
+<p id="lead"></p>
+</header>
+<style>
+.top{background:var(--sky);color:var(--dark)}
+.top h1{font-size:clamp(36px,8vw,52px);font-weight:700}
+.top p{margin:8px auto 0;max-width:1160px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.seg{display:flex;border:2px solid var(--dark);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;min-height:44px;padding:0 15px;font-weight:600}
+.seg button+button{border-left:2px solid var(--dark)}
+.seg [aria-pressed=true]{background:var(--dark);color:#fff}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 15px;border-radius:8px;background:var(--dark);color:#fff;font-weight:600;text-decoration:none}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 20px;margin-top:22px}
+.months h3{font-size:20px;margin-bottom:4px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:13px;text-align:center;row-gap:1px}
+.g>*{aspect-ratio:1;display:grid;place-items:center;border-radius:5px;text-decoration:none}
+.g a{color:#fff;font-weight:600}
+.g .HR{background:#c81e2b}.g .SI{background:#1450b4}
+.g .est{background:none;color:var(--dark);box-shadow:inset 0 0 0 2px currentColor}
+.g .est.HR{color:#a8121f}.g .est.SI{color:#0d3f94}
+.key{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.key i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.g .ZA{background:var(--sun);color:var(--dark);box-shadow:inset 0 0 0 2px var(--dark)}
+.seg{flex-wrap:wrap}.g a.ZA.est{background:var(--sun);color:var(--dark)}
+@media(max-width:600px){.months{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}.g{font-size:12.5px}#ct{width:100%}#ct button{flex:1 1 auto;padding:0 10px}}
+.kar h2{font-size:32px}.kar>p{max-width:70ch;margin:8px auto 14px}.kar>p{max-width:1160px}
+#map{height:min(68vh,620px);border-radius:10px;overflow:hidden;background:light-dark(#cfe6f0,#0f2029);z-index:0;font:500 14px/1.35 Barlow,system-ui,sans-serif;color:var(--ink)}
+.pt{position:relative}.pt i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--bg)}
+.pt::before{content:"";position:absolute;inset:-16px;width:32px;height:32px}
+.pt.est i{background:var(--bg);border:3px solid var(--c)}
+.pt.HR{--c:var(--hr)}.pt.SI{--c:var(--si)}.pt.ZA{--c:var(--za)}
+.pt b{position:absolute;white-space:nowrap;font:600 13px/16px Barlow,system-ui,sans-serif;color:var(--ink);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land)}
+.pt b[hidden]{display:none}
+.zb i{left:-10px;top:-10px;width:20px;height:20px;background:var(--sun);border:3px solid var(--dark)}.zb b{font-size:15px;font-weight:700}
+.tw{width:max-content;white-space:nowrap;font-size:13px;color:var(--soft);transform:translate(-50%,-50%)}
+#map .gx{fill:light-dark(#efe9d8,#1c1b15);stroke:light-dark(#d3cbb3,#3a3626)}#map .gl{fill:var(--land);stroke:light-dark(#a3977a,#6d6650);stroke-width:1.5px;fill-opacity:1}#map .gx{fill-opacity:1}
+#map{--land:light-dark(#fffdf4,#26241b)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.leaflet-container .leaflet-popup-content{margin:12px 34px 12px 14px;font:15px/1.4 Barlow,system-ui,sans-serif}.leaflet-popup-content a{color:var(--si);display:block;padding:5px 0}
+.leaflet-popup-content strong{font-size:17px}.leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;line-height:34px;color:var(--soft)}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px;background:var(--bg);color:var(--ink);border-color:var(--line)}
+.leaflet-container .leaflet-control-attribution{background:var(--bg);color:var(--soft)}.leaflet-control-attribution a{color:inherit}
+.kar h3{font-size:24px;margin:24px auto 4px}
+.km{list-style:none;padding:0;margin:0 auto;columns:330px;column-gap:36px}
+.km li{break-inside:avoid;display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.km b{white-space:nowrap;font:700 24px/1 "Barlow Condensed","Arial Narrow",sans-serif}.km .HR b{color:var(--hr)}.km .SI b{color:var(--si)}.km .ZA b{color:var(--za)}.km b small{font-size:15px}
+.km strong{font-weight:600}.km span small{display:block;font-size:14px;line-height:1.35;color:var(--soft)}
+.km a{padding:11px 0 11px 6px;font-size:15px}
+#map{height:min(58vh,560px)}.kar .ctl{margin:0 auto 14px}.kar{padding-top:20px;padding-bottom:20px}
+.kar .seg,.kar .seg button+button{border-color:var(--ink)}.kar .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.kar .cap{font-size:14px;margin:10px auto 0}.cap a{white-space:nowrap}
+@media(max-width:600px){#ct{background:var(--ink);gap:2px}#ct button{flex:1 1 30%;border:0;background:var(--bg)}.kar .seg#ct [aria-pressed=true]{background:var(--ink)}.leaflet-control-attribution{font-size:10px!important}}
+</style>
+<section class="band kar" id="karta">
+<div class="ctl" style="margin-top:0">
+<div class="seg" role="group" aria-label="Pouzdanost" id="yr"><button id="vAll" data-v="">Svi termini</button><button id="vOk" data-v="1">Samo objavljeni</button></div>
+<div class="seg" role="group" aria-label="Područje" id="ct"><button id="cAll" data-v="">Sve</button><button id="cZA" data-v="ZA">Zagorje</button><button id="cKM" data-v="KM">Do 100 km</button><button id="cHR" data-v="HR">Hrvatska</button><button id="cSI" data-v="SI">Slovenija</button></div>
+</div>
+<div id="map" role="region" aria-label="Karta susreta"></div>
+<p class="cap">Dodirni točku za datume i rutu. Broj je udaljenost od Zaboka u kilometrima. Puna točka ima barem jedan objavljen datum, a prazna je procjena. Smeđa ili žuta je Zagorje, crvena ostatak Hrvatske, plava Slovenija. <a href="#udaljenosti">Popis udaljenosti</a></p>
+</section>
+<section class="band zag" id="zagorje">
+<h2>Zagorje</h2>
+<p>Svi zagorski datumi su procjena, jer hrvatski kalendar za 2027. još nije objavljen. Najsigurniji su oni vezani uz crkveni kalendar: Bedekovčina 4. 4. i Belec 5. 8.</p>
+<ul class="zl" id="zl"></ul>
+</section>
+
+<section class="band top">
+<div class="months" id="months"></div>
+<p class="key"><span><i style="background:#ffc629;box-shadow:inset 0 0 0 2px #1b1810"></i>Zagorje</span><span><i style="background:#c81e2b"></i>Ostatak Hrvatske</span><span><i style="background:#1450b4"></i>Slovenija</span><span><i style="box-shadow:inset 0 0 0 2px #1b1810"></i>Okvir znači procjenu</span></p>
+<p class="key" id="nod"></p>
+</section>
+
+
+<style>
+.list h2{font-size:32px;margin:30px auto 0;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.list h2:first-child{margin-top:0}
+.ev{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ev:target{background:light-dark(#fff3c9,#322b12)}
+.day{font-size:30px;font-weight:700}.day small{display:block;font:500 14px/1.3 Barlow,sans-serif;color:var(--soft);margin-top:3px}
+.ev.HR .day{color:var(--hr)}.ev.SI .day{color:var(--si)}.ev.ZA .day{color:var(--za)}
+.ev h3{font-size:23px;font-weight:600}
+.ev p{margin:4px 0 0;max-width:68ch}.ev .pl{font-weight:600}.ev .src{font-size:14px;color:var(--soft)}
+.src a{display:inline-block;padding:4px 0;margin-right:12px}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:1px 8px;border-radius:5px;background:var(--ink);color:var(--on);margin-top:6px}
+.canc h3{text-decoration:line-through}
+.ok{background:light-dark(#1d6b3a,#7fd49a)}.tag.pr{background:none;color:var(--soft);box-shadow:inset 0 0 0 1.5px currentColor}
+</style>
+<section class="band kar" id="udaljenosti">
+<h2>Udaljenosti od Zaboka</h2>
+<p>Kilometri su u jednom smjeru, najbržom cestom za automobil, i autocestom.</p>
+<ul class="km" id="km"></ul>
+</section>
+<main class="band list" id="list"></main>
+
+<style>
+.more{border-top:3px solid var(--ink)}
+.more h2{font-size:28px;margin-bottom:8px}.more ul{margin:0 auto 26px;padding:0;list-style:none}
+.more li{padding:8px 0;border-bottom:1px solid var(--line)}.more b{display:inline-block;min-width:108px}
+.reg li{display:grid;grid-template-columns:118px 1fr;gap:12px}.reg b{min-width:0}
+.more p{max-width:70ch;margin:0 0 10px}.more div{max-width:1160px}
+.more a{overflow-wrap:anywhere}
+.kv li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}.kv b{min-width:0!important}
+@media(min-width:800px){.kv{columns:2;column-gap:36px}.kv li{break-inside:avoid}}
+</style>
+<section class="band more"><div>
+<h2>S.K.O.K. kave u Sloveniji</h2>
+<p>Kratka jutarnja okupljanja uz kavu pod okriljem Zveze SVS. Svi datumi su objavljeni, a sat provjeri kod kluba.</p>
+<ul class="kv" id="kv"></ul>
+<h2>Zagorje bez poznatog termina</h2>
+<ul class="reg">
+<li><b>Tuhelj</b><span>Oldtimer show je imao pet izdanja, treće s 75 vozila. Novije nisam našao. <a href="https://tuhelj.hr/5-oldtimer-show/">Općina Tuhelj</a></span></li>
+<li><b>Zlatar</b><span>VW Buba klub Hrvatsko zagorje u svibnju otvara sezonu s klubom Purger iz Zagreba. <a href="https://vwbubahz.hr/">VW Buba klub</a></span></li>
+<li><b>Marija Bistrica</b><span>Bistrički Db & style show u rujnu. To je tuning susret, a ne oldtimer. <a href="https://www.rmb.hr/manifestacija-ljeto-u-mariji-bistrici-2026-traje-do-kraja-rujna-a-pocinje-uz-fio-show/">Radio Marija Bistrica</a></span></li>
+</ul>
+<h2>Kako čitati kalendar</h2>
+<p>„Objavljeno” znači da termin za 2027. stoji u kalendaru Zveze SVS iz prosinca 2026. „Procjena” je izvedena iz prijašnjih godina, koje su navedene u opisu. Prije puta provjeri kod organizatora.</p>
+<p>Stanje na 28. prosinca 2026. Hrvatski oldtimer savez još nije objavio kalendar za 2027. Verzija za 2025. nosi datum 29. ožujka 2025., pa se i nova može očekivati tek u proljeće. Facebook nije pregledan.</p>
+<p>Susreti samo za Tomose i mopede nisu uvršteni. Izostavljeni su i susreti starih bicikala te natjecanja u košnji i vršidbi iz slovenskog kalendara.</p>
+<p>Telefoni su iz javnih kalendara saveza i klubova. Udaljenosti je izračunao OSRM na podacima OpenStreetMapa, od središta Zaboka do središta mjesta.</p>
+</div></section>
+
+<script src="granice.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="podaci.js"></script>
+<script>
+{
+E.forEach((e,i)=>{e.id='s'+i;e.r=e.z?'ZA':e.c});
+const Y=2027,MG=['siječnja','veljače','ožujka','travnja','svibnja','lipnja','srpnja','kolovoza','rujna','listopada','studenoga','prosinca'],
+M=['siječanj','veljača','ožujak','travanj','svibanj','lipanj','srpanj','kolovoz','rujan','listopad','studeni','prosinac'],
+W=['nedjelja','ponedjeljak','utorak','srijeda','četvrtak','petak','subota'],$=i=>document.getElementById(i),cap=s=>s[0].toUpperCase()+s.slice(1),
+when=e=>e.k?`${e.k}.${e.k2?`–${e.k2}.`:''} ${e.m}.`:e.w.replace('mj.',MG[e.m-1]),
+dow=e=>W[new Date(Y,e.m-1,e.k).getDay()]+(e.k2?` – ${W[new Date(Y,e.m-1,e.k2).getDay()]}`:''),
+ruta=q=>`https://www.google.com/maps/dir/?api=1&origin=46.0309,15.9122&destination=${P[q][0]},${P[q][1]}`,
+ord=(a,b)=>a.m-b.m||(a.k||a.o)-(b.k||b.o),go=id=>$(id).scrollIntoView({block:'start'});
+let V='',C='';
+$('lead').textContent=`${E.length} susreta, rallyja i sajmova u Hrvatskoj i Sloveniji. Objavljenih termina je ${E.filter(e=>e.ok).length}, svi u Sloveniji. Hrvatski su procjena prema prijašnjim godinama.`;
+$('zl').innerHTML=E.filter(e=>e.z).sort(ord).map(e=>`<li><a href="#${e.id}"><b${e.k&&!e.k2?'':' class="w"'}>${when(e)}</b><span><strong>${e.n}</strong><small>${e.p}${e.k?', '+dow(e):''}</small></span></a></li>`).join('');
+$('kv').innerHTML=K.map(k=>`<li><b>${k[1]}. ${k[0]}.</b><span>${P[k[2]][3]}, ${k[3]}${k[4]?', +386 '+k[4]:''}</span></li>`).join('');
+// karta: Leaflet bez podloge, granice su u granice.js
+const lf=window.L,G=window.G;let map,grp,zb,tw=[],tags=[];
+if(lf&&G){
+ map=lf.map('map',{zoomSnap:.25,minZoom:6,maxZoom:12,scrollWheelZoom:false,zoomControl:false,maxBounds:[[42.2,11.8],[47.9,19.4]]});
+ lf.control.zoom({position:'bottomleft'}).addTo(map);
+ const poly=(k,st)=>lf.polygon(G[k].map(p=>[p]),{interactive:false,weight:1,...st}).addTo(map);
+ poly('X',{className:'gx'});poly('HR',{className:'gl'});poly('SI',{className:'gl'});
+ [['Zagreb',45.8131,15.9775],['Ljubljana',46.0514,14.5061],['Maribor',46.5576,15.6455],['Varaždin',46.3081,16.3378],['Celje',46.236,15.268],['Novo Mesto',45.8,15.17],['Gospić',44.546,15.375],['Osijek',45.555,18.695],['Krapina',46.159,15.8717,1],['Pregrada',46.164,15.751,1],['Klanjec',46.051,15.743,1],['Tuhelj',46.066,15.785,1],['Oroslavje',45.996,15.914,1],['Donja Stubica',45.983,15.969,1],['Marija Bistrica',46.005,16.119,1],['Konjščina',46.054,16.174,1],['Lepoglava',46.21,16.036,1],['Ivanec',46.223,16.125,1]].forEach(t=>{const k=lf.marker([t[1],t[2]],{interactive:false,keyboard:false,icon:lf.divIcon({className:'',iconSize:[0,0],html:`<div class="tw">${t[0]}</div>`})}).addTo(map);k.sm=t[3];tw.push(k)});
+ zb=lf.marker([46.0309,15.9122],{title:'Zabok',alt:'Zabok',zIndexOffset:900,icon:lf.divIcon({className:'',iconSize:[0,0],html:'<div class="pt zb"><i></i><b>Zabok</b></div>'})}).addTo(map);
+ map.attributionControl.setPrefix(false).addAttribution('Granice Natural Earth · udaljenosti <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, OSRM');
+ grp=lf.layerGroup().addTo(map);
+ map.setView([46.05,15.9],8);
+ map.on('zoomend moveend resize',()=>fit());
+}else $('map').innerHTML='<p style="padding:16px;margin:0">Karta se nije učitala. Udaljenosti su na popisu ispod.</p>';
+// natpisi se prikazuju samo gdje ima mjesta, bliži imaju prednost
+const fit=()=>{const S=map.getSize(),box=[],free=r=>r[0]>1&&r[1]>1&&r[2]<S.x-1&&r[3]<S.y-1&&!(r[0]<60&&r[3]>S.y-110)&&!box.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1]),
+ at=m=>map.latLngToContainerPoint(m.getLatLng()),all=[zb,...tags],p=all.map(at);
+ p.forEach((a,i)=>{const d=i?6:11;box.push([a.x-d,a.y-d,a.x+d,a.y+d])});
+ all.forEach((m,i)=>{const b=m.getElement()?.querySelector('b');if(!b)return;b.hidden=false;const w=b.offsetWidth,a=p[i],g=i?10:14;let ok=0;
+  for(const [x,y] of [[g,-8],[-g-w,-8],[-w/2,-g-15],[-w/2,g-1]]){const q=[a.x+x-1,a.y+y,a.x+x+w+1,a.y+y+16];if(free(q)){b.style.left=x+'px';b.style.top=y+'px';box.push(q);ok=1;break}}
+  b.hidden=!ok});
+ tw.forEach(m=>{const b=m.getElement()?.firstElementChild;if(!b)return;const a=at(m),w=b.offsetWidth/2+2,q=[a.x-w,a.y-9,a.x+w,a.y+9],ok=(!m.sm||map.getZoom()>=9)&&free(q);b.style.visibility=ok?'':'hidden';if(ok)box.push(q)})};
+const pins=(qs,L)=>{if(!map)return;grp.clearLayers();
+ const zx=L.filter(e=>e.q==='Zabok');zb.unbindPopup().bindPopup(`<strong>Zabok</strong>${zx.map(e=>`<a href="#${e.id}">${when(e)} ${e.n}</a>`).join('')||', polazište za udaljenosti'}`,{maxWidth:270});
+ tags=qs.filter(q=>q!=='Zabok').map(q=>{const x=L.filter(e=>e.q===q),lb=`${P[q][3]}, ${P[q][2]} km`;
+  return lf.marker([P[q][0],P[q][1]],{title:lb,alt:lb+' od Zaboka',icon:lf.divIcon({className:'',iconSize:[0,0],html:`<div class="pt ${x[0].r}${x.some(e=>e.ok)?'':' est'}"><i></i><b>${P[q][3]} ${P[q][2]}</b></div>`})}).addTo(grp)
+  .bindPopup(`<strong>${P[q][3]}</strong>, ${P[q][2]} km${x.map(e=>`<a href="#${e.id}">${when(e)} ${e.n}</a>`).join('')}<a href="${ruta(q)}">Ruta od Zaboka</a>`,{maxWidth:270,maxHeight:300})});fit()};
+const frame=()=>{if(!map)return;const f={ZA:[[45.96,15.7],[46.25,16.2]],SI:[[45.45,13.6],[46.85,16.4]],HR:[[42.6,13.5],[46.5,18.9]],KM:[[45.4,15.2],[46.75,16.6]]};map.fitBounds(f[C]||[[45.35,14.4],[46.8,17]],{padding:[10,10],animate:false})};
+const draw=()=>{
+ document.querySelectorAll('#yr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===V));
+ document.querySelectorAll('#ct button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===C));
+ const L=E.filter(e=>(!V||e.ok)&&(!C||(C==='ZA'?e.z:C==='KM'?e.q&&P[e.q][2]<=100:e.c===C))).sort(ord),ms=[...new Set(L.map(e=>e.m))],nk=L.filter(e=>!e.k).length;
+ $('months').innerHTML=ms.map(m=>{
+  const s=(new Date(Y,m-1,1).getDay()+6)%7,n=new Date(Y,m,0).getDate();let h='<span></span>'.repeat(s);
+  for(let d=1;d<=n;d++){const x=L.filter(e=>e.m===m&&e.k&&d>=e.k&&d<=(e.k2||e.k)),t=x.find(e=>e.z)||x.find(e=>e.ok)||x[0];
+   h+=t?`<a href="#${t.id}" class="${t.r}${t.ok?'':' est'}" aria-label="${d}. ${m}.: ${x.map(e=>e.n).join(', ')}">${d}</a>`:`<span>${d}</span>`}
+  return `<div><h3>${cap(M[m-1])}</h3><div class="g">${h}</div></div>`}).join('');
+ $('nod').textContent=nk?`Bez točnog dana, pa samo na popisu: ${nk}.`:'';
+ $('list').innerHTML=ms.length?ms.map(m=>`<h2>${cap(M[m-1])}</h2>`+L.filter(e=>e.m===m).map(e=>
+  `<article class="ev ${e.r}" id="${e.id}"><div class="day"${e.k&&!e.k2?'':' style="font-size:21px"'}>${e.k?`${when(e)}<small>${dow(e)}</small>`:e.w}</div><div><h3>${e.n}</h3><p class="pl">${e.p}, ${e.z?'Zagorje':e.c==='HR'?'Hrvatska':'Slovenija'}${e.q&&P[e.q][2]?` · ${P[e.q][2]} km od Zaboka`:''}</p><p>${e.t}</p><span class="tag ${e.ok?'ok">Objavljeno':'pr">Procjena'}</span>${e.j?' <span class="tag pr">Sajam</span>':''}<p class="src">${e.s.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join('')}</p></div></article>`).join('')).join(''):'<p>Za ovo područje još nema službeno objavljenih datuma za 2027. Procjene su pod „Svi termini”.</p>';
+ const qs=[...new Set(L.map(e=>e.q).filter(Boolean))].sort((a,b)=>P[a][2]-P[b][2]);
+ $('km').innerHTML=qs.map(q=>{const x=L.filter(e=>e.q===q);return `<li class="${x[0].r}"><b>${P[q][2]} <small>km</small></b><span><strong>${P[q][3]}</strong><small>${x.map(when).join(', ')}</small></span>${P[q][2]?`<a href="${ruta(q)}">Ruta</a>`:''}</li>`}).join('');
+ pins(qs,L);
+};
+const jump=e=>{const a=e.target.closest('a[href^="#s"]');if(!a)return;e.preventDefault();const id=a.hash.slice(1);if(!$(id)){V=C='';draw();frame()}go(id)};
+['map','months','zl'].forEach(i=>$(i).addEventListener('click',jump));
+$('yr').onclick=e=>{const b=e.target.closest('button');if(b){V=b.dataset.v;draw()}};
+$('ct').onclick=e=>{const b=e.target.closest('button');if(b){C=b.dataset.v;draw();frame()}};
+draw();frame();
+}
+</script></body></html>
